@@ -226,3 +226,131 @@ h2 { font-size: clamp(32px, 4vw, 45px); line-height: 1.17; letter-spacing: -1.8p
 }
 
 }
+
+/* Professional Certifications Section */
+
+.certification-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.certification-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(170, 130, 255, 0.2);
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(35, 27, 61, 0.85),
+    rgba(17, 20, 39, 0.95)
+  );
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.certification-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #b58aff, #7655ed);
+}
+
+.certification-item:hover {
+  transform: translateY(-7px);
+  border-color: rgba(181, 138, 255, 0.7);
+  box-shadow: 0 15px 35px rgba(112, 75, 220, 0.18);
+}
+
+.certification-symbol {
+  min-width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7655ed, #b58aff);
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(118, 85, 237, 0.3);
+}
+
+.certification-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.certification-info h3 {
+  color: #f5f0ff;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 9px;
+}
+
+.certification-info p {
+  color: #aaa5bb;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.certification-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.certificate-view,
+.certificate-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.certificate-view {
+  background: linear-gradient(135deg, #7655ed, #9b70f5);
+  color: white;
+}
+
+.certificate-download {
+  border: 1px solid rgba(181, 138, 255, 0.35);
+  background: rgba(181, 138, 255, 0.08);
+  color: #d5bdff;
+}
+
+.certificate-view:hover,
+.certificate-download:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
+
+@media (max-width: 768px) {
+  .certification-list {
+    grid-template-columns: 1fr;
+  }
+
+  .certification-item {
+    padding: 21px;
+  }
+}
+
+@media (max-width: 420px) {
+  .certification-item {
+    flex-direction: column;
+  }
+}

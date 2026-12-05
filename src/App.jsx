@@ -36,7 +36,26 @@ const projects = [
     tags: ['React', 'JavaScript', 'Backend', 'Database'],
     icon: 'erp',
     link: 'https://erp-sable-seven.vercel.app/'
+  },
+
+  {
+    number: '04',
+    title: 'AgniVega',
+    type: 'Geospatial Thermal Intelligence Platform',
+    description: 'An explainable satellite thermal-intelligence platform that transforms raw hotspot observations into prioritized geospatial insights. It combines thermal-risk scoring, historical trend analysis, anomaly detection, infrastructure proximity, and rule-based event classification to help operators understand and prioritize potential risks.',
+    tags: [
+      'Python',
+      'FastAPI',
+      'React',
+      'TypeScript',
+      'React-Leaflet',
+      'OpenStreetMap',
+      'Pydantic'
+    ],
+    icon: 'agnivega'
   }
+
+  
 ]
 
 const skills = [
@@ -49,6 +68,73 @@ const skills = [
   { name: 'Power BI', items: 'Data Visualization · Reports · Dashboards', icon: '▥' },
   { name: 'Data Science', items: 'Raw Data · Data Preparation · Model Training', icon: '◈' }
 
+]
+const certificates = [
+  {
+    title: 'AWS Certified Cloud Practitioner',
+    file: 'AWS Certified Cloud Practitioner certificate.pdf',
+    issuer: 'Amazon Web Services'
+  },
+  {
+    title: 'Coursera Certificate',
+    file: 'Coursera 2N1K01YHGWAS.pdf',
+    issuer: 'Coursera'
+  },
+  {
+    title: 'Coursera Certificate',
+    file: 'Coursera AKKFVONFD6ZZ.pdf',
+    issuer: 'Coursera'
+  },
+  {
+    title: 'Coursera Certificate',
+    file: 'Coursera BXUTHHW31XZR.pdf',
+    issuer: 'Coursera'
+  },
+  {
+    title: 'Coursera Certificate',
+    file: 'Coursera DS3MQGKJGBFM.pdf',
+    issuer: 'Coursera'
+  },
+  {
+    title: 'Coursera Certificate',
+    file: 'Coursera URSSSC6SGBF8.pdf',
+    issuer: 'Coursera'
+  },
+  {
+    title: 'Git for Beginners',
+    file: 'Git for beginners.pdf',
+    issuer: 'KodeKloud'
+  },
+  {
+    title: 'HTML, CSS and JavaScript for Web Developers',
+    file: 'html css and js for web developers.pdf',
+    issuer: 'Certificate'
+  },
+  {
+    title: 'Introduction to Front-End Development',
+    file: 'Introduction to front-end.pdf',
+    issuer: 'Certificate'
+  },
+  {
+    title: 'Java Microservices with Spring Boot',
+    file: 'Java Microservice with spring boot.pdf',
+    issuer: 'Certificate'
+  },
+  {
+    title: 'Python Basic',
+    file: 'python_basic certificate.pdf',
+    issuer: 'HackerRank'
+  },
+  {
+    title: 'Essential Automation',
+    file: 'upskill essential automation certificate.pdf',
+    issuer: 'Upskill'
+  },
+  {
+    title: 'User Interface – End-to-End Web Development',
+    file: 'user interface end to end web development.pdf',
+    issuer: 'Certificate'
+  }
 ]
 
 function ProjectArt({ type }) {
@@ -81,6 +167,24 @@ function ProjectArt({ type }) {
             <main><i /><i /><i /><i /></main>
           </div>
         )}
+        {type === 'agnivega' && (
+  <div className="agnivega-art-content">
+    <div className="map-grid">
+      <span>●</span>
+      <span>●</span>
+      <span>●</span>
+      <span>●</span>
+      <span>●</span>
+      <span>●</span>
+    </div>
+    <div className="thermal-label">THERMAL INTELLIGENCE</div>
+    <div className="risk-indicators">
+      <i />
+      <i />
+      <i />
+    </div>
+  </div>
+)}
       </div>
       <div className="art-orb" />
     </div>
@@ -282,7 +386,7 @@ function App() {
 
           <div className="stats-row">
             <div>
-              <strong>03<span>+</span></strong>
+              <strong>04<span>+</span></strong>
               <span>PROJECTS TO EXPLORE</span>
             </div>
             <div>
@@ -408,32 +512,48 @@ function App() {
       Certifications & <span className="gradient-text">learning.</span>
     </h2>
     <p className="section-subtitle">
-      Programs and practical experience that support my development journey.
+      Professional certifications and courses completed during my learning journey.
     </p>
   </div>
 
   <div className="certification-list">
-    <article className="certification-item">
-      <div className="certification-symbol">01</div>
-      <div className="certification-info">
-        <h3>Web Development Program</h3>
-        <p>EdiGlobe</p>
-        <p>
-          Practical experience through minor and major projects using
-          web development technologies.
-        </p>
-        <div className="tag-list">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>React</span>
-          <span>Node.js</span>
-        </div>
-      </div>
-    </article>
+    {certificates.map((certificate, index) => {
+      const certificateUrl = `/certificates/${encodeURIComponent(certificate.file)}`
+
+      return (
+        <article className="certification-item" key={certificate.file}>
+          <div className="certification-symbol">
+            {String(index + 1).padStart(2, '0')}
+          </div>
+
+          <div className="certification-info">
+            <h3>{certificate.title}</h3>
+            <p>{certificate.issuer}</p>
+
+            <div className="certification-actions">
+              <a
+                href={certificateUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="certificate-view"
+              >
+                View Certificate ↗
+              </a>
+
+              <a
+                href={certificateUrl}
+                download={certificate.file}
+                className="certificate-download"
+              >
+                Download PDF ↓
+              </a>
+            </div>
+          </div>
+        </article>
+      )
+    })}
   </div>
 </section>
-
 
         <section className="contact section-wrap section-block" id="contact">
           <div className="contact-card">
